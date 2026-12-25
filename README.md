@@ -65,3 +65,17 @@ This project was developed to gain practical experience in full-stack web develo
 Author
 
 GitHub: "poojasirasala2" (https://github.com/poojasirasala2)
+
+## Project Screenshots
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Budget Management
+![Budget](screenshots/budget.png)
+
+### Reports
+![Reports](screenshots/reports.png)
+
+### Login
+![Login](screenshots/login.png)
