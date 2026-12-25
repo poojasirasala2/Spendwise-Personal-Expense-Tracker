@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Management  | SpendWise</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+        .container{
+            max-width: 800px;
+            margin: auto;
+        }
+        .card{
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+        h1{
+            color: #263238;
+        }
+        input{
+            padding: 12px;
+            width: 90%;
+            margin: 10px 0;
+        }
+        button{
+            background: #1976d2;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .amount{
+            font-weight: bold;
+            font-size: 28px;
+        }
+        a{
+            color: #1976d2;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Budget Management</h1>
+        <div class="card">
+            <h2>Set Monthly Budget</h2>
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Save Budget</button>
+            </form>
+        </div>
+        <div class="card">
+            <h2>Budget Summary</h2>
+            <p> Total Budget</p>
+            <div class="amount">
+                {{budget_amount}}
+            </div>
+            <p>Amount Spent</p>
+            <div class="amount">
+                {{total_expenses}}
+            </div>
+            <p>Remaining Budget</p>
+        <div class="amount">
+            {{remaining_budget}}
+        </div>
+        </div>
+        <a href="{% url 'dashboard' %}">
+            Back to Dashboard
+        </a>
+    </div>
+    
+</body>
+</html>

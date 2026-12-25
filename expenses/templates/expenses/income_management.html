@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang=”en”>
+<head>
+    <meta charset=”UTF-8”>
+    <meta name=”viewport”
+          Content=”width=device-width, initial-scale=1.0”>
+
+    <title>Income Management | SpendWise</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #172554;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 22px 35px;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .summary {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            margin: 25px 0;
+            box-shadow: 0 3px 12px #00000010;
+        }
+
+        .summary h3 {
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .summary h1 {
+            color: #16a34a;
+            font-size: 32px;
+        }
+
+        .add-btn {
+            display: inline-block;
+            background: #16a34a;
+            color: white;
+            Padding: 13px 20px;
+            Text-decoration: none;
+            Border-radius: 8px;
+            Margin-bottom: 22px;
+        }
+
+        .table-box {
+            Background: white;
+            Padding: 25px;
+            Border-radius: 14px;
+            Overflow-x: auto;
+        }
+
+        table {
+            Width: 100%;
+            Border-collapse: collapse;
+            Margin-top: 20px;
+        }
+
+        th, td {
+            Padding: 15px;
+            Text-align: left;
+            Border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            Color: #64748b;
+        }
+
+        .amount {
+            Color: #16a34a;
+            Font-weight: bold;
+        }
+
+        .back {
+            Display: inline-block;
+            Margin-top: 20px;
+            Color: #2563eb;
+            Text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>SpendWise</h1>
+    <p>Income Management</p>
+</header>
+
+<div class="container">
+
+    <h2>Manage Your Income</h2>
+    <p>Track and manage all your earnings.</p>
+
+    <div class="summary">
+        <h3>Total Income</h3>
+        <h1>₹{{ total_income }}</h1>
+    </div>
+
+    <a href="{% url 'add_transaction' %}"
+       class="add-btn">
+        + Add New Income
+    </a>
+
+    <div class="table-box">
+
+        <h2>Income History</h2>
+
+        <table>
+            <tr>
+                <th>Date</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Amount</th>
+            </tr>
+
+            {% for income in incomes %}
+            <tr>
+                <td>{{ income.date }}</td>
+                <td>{{ income.title }}</td>
+                <td>{{ income.category }}</td>
+                <td class=”amount”>
+                    ₹{{ income.amount }}
+                </td>
+            </tr>
+
+            {% empty %}
+            <tr>
+                <td colspan="4">
+                    No income records available.
+                </td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+    <a href="{% url 'dashboard' %}" class="back">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>
+

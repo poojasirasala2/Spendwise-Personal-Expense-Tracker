@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Transaction – SpendWise</title>
+    <style>
+        Body {
+            Font-family: Arial;
+            Background: #f4f6fb;
+            Padding: 30px;
+        }
+        .container {
+            Background: white;
+            Max-width: 500px;
+            Margin: auto;
+            Padding: 25px;
+            Border-radius: 12px;
+        }
+        Input, select, textarea {
+            Width: 100%;
+            Padding: 10px;
+            Margin: 10px 0;
+            Box-sizing: border-box;
+        }
+        Button {
+            Background: #172554;
+            Color: white;
+            Padding: 12px;
+            Border: none;
+            Width: 100%;
+            Cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Add Income / Expense</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        {% if form.errors %}
+        <div style="color:red;">
+            {{form.errors}}
+        </div>
+        {% endif %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Save Transaction</button>
+    </form>
+</div>
+</body>
+</html>
+

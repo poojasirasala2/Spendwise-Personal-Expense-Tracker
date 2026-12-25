@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name=”viewport” content=”width=device-width, initial-scale=1.0”>
+
+    <title>Edit Transaction | SpendWise</title>
+
+    <style>
+•	{
+            Margin: 0;
+            Padding: 0;
+            Box-sizing: border-box;
+            Font-family: Arial, sans-serif;
+        }
+
+        Body {
+            Background: #f1f5f9;
+            Min-height: 100vh;
+            Display: flex;
+            Justify-content: center;
+            Align-items: center;
+            Padding: 20px;
+        }
+
+        .container {
+            Background: white;
+            Width: 100%;
+            Max-width: 500px;
+            Padding: 35px;
+            Border-radius: 16px;
+            Box-shadow: 0 5px 25px #00000010;
+        }
+
+        H1 {
+            Color: #172554;
+            Margin-bottom: 10px;
+        }
+
+        .subtitle {
+            Color: #64748b;
+            Margin-bottom: 25px;
+        }
+
+        Form p {
+            Margin-bottom: 18px;
+            Color: #334155;
+        }
+
+        Input, select, textarea {
+            Width: 100%;
+            Padding: 12px;
+            Margin-top: 8px;
+            Border: 1px solid #cbd5e1;
+            Border-radius: 8px;
+            Font-size: 15px;
+        }
+
+        Input:focus, select:focus, textarea:focus {
+            Outline: none;
+            Border-color: #2563eb;
+        }
+
+        .buttons {
+            Display: flex;
+            Gap: 12px;
+            Margin-top: 25px;
+        }
+
+        Button, .cancel {
+            Flex: 1;
+            Padding: 13px;
+            Border: none;
+            Border-radius: 8px;
+            Text-align: center;
+            Text-decoration: none;
+            Font-weight: bold;
+            Cursor: pointer;
+            Font-size: 15px;
+        }
+
+        Button {
+            Background: #2563eb;
+            Color: white;
+        }
+
+        .cancel {
+            Background: #e2e8f0;
+            Color: #334155;
+        }
+
+        Button:hover {
+            Background: #1d4ed8;
+        }
+
+        .cancel:hover {
+            Background: #cbd5e1;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Edit Transaction</h1>
+
+    <p class="subtitle">
+        Update your income or expense details.
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <div class="buttons">
+
+            <button type="submit">
+                Update Transaction
+            </button>
+
+            <a href="{% url 'dashboard' %}" class="cancel">
+                Cancel
+            </a>
+
+        </div>
+    </form>
+
+</div>
+
+</body>
+</html>
+
+

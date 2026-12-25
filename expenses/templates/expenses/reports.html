@@ -1,0 +1,622 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SpendWise - Financial Reports</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #f3f6fc;
+    color: #263248;
+}
+
+/* NAVBAR */
+
+.navbar {
+    background: linear-gradient(120deg, #101d40, #263f70);
+    color: white;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #38d9a9;
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #e5eaf5;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #38d9a9;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    max-width: 1150px;
+    margin: 40px auto;
+    padding: 0 25px;
+}
+
+/* HEADING */
+
+.heading {
+    margin-bottom: 30px;
+}
+
+.heading h1 {
+    font-size: 32px;
+    color: #172b4d;
+    margin-bottom: 8px;
+}
+
+.heading p {
+    color: #8491a8;
+    font-size: 15px;
+}
+
+/* SUMMARY CARDS */
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 28px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(34,53,90,0.06);
+    transition: 0.3s;
+    border: 1px solid #edf0f7;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(34,53,90,0.12);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    font-size: 15px;
+    color: #78869e;
+}
+
+.card-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.income-icon {
+    background: #e0f8ed;
+}
+
+.expense-icon {
+    background: #ffe9e8;
+}
+
+.balance-icon {
+    background: #e5efff;
+}
+
+.card h2 {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.income {
+    color: #0da678;
+}
+
+.expense {
+    color: #ed625c;
+}
+
+.balance {
+    color: #3979db;
+}
+
+/* REPORT CARDS */
+
+.report-card {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(34,53,90,0.06);
+    border: 1px solid #edf0f7;
+    margin-bottom: 25px;
+}
+
+.report-heading {
+    margin-bottom: 25px;
+}
+
+.report-heading h2 {
+    color: #172b4d;
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.report-heading p {
+    color: #95a0b3;
+    font-size: 14px;
+}
+
+/* PIE CHART */
+
+.chart-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 65px;
+    flex-wrap: wrap;
+    padding: 15px 0;
+}
+
+.pie-chart {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: conic-gradient({{ pie_gradient }});
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    border: 8px solid white;
+    position: relative;
+}
+
+.pie-chart::after {
+    content: "";
+    position: absolute;
+    width: 105px;
+    height: 105px;
+    background: white;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+
+.pie-center {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 100px;
+}
+
+.pie-center small {
+    color: #8491a8;
+    font-size: 11px;
+}
+
+.pie-center h3 {
+    color: #172b4d;
+    font-size: 17px;
+}
+
+/* LEGEND */
+
+.legend {
+    min-width: 260px;
+    max-width: 400px;
+    flex: 1;
+}
+
+.legend-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.legend-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.legend-color {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+}
+
+.legend-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #526078;
+}
+
+.legend-value {
+    font-size: 14px;
+    font-weight: bold;
+    color: #263248;
+}
+
+.legend-percent {
+    color: #98a3b5;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+/* NO DATA */
+
+.no-data {
+    text-align: center;
+    padding: 60px 20px;
+    color: #8491a8;
+}
+
+/* COMPARISON */
+
+.bar-row {
+    margin-bottom: 28px;
+}
+
+.bar-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.bar-background {
+    height: 15px;
+    background: #edf1f7;
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    border-radius: 30px;
+    transition: width 1s ease;
+}
+
+.income-fill {
+    background: linear-gradient(90deg, #12b886, #38d9a9);
+}
+
+.expense-fill {
+    background: linear-gradient(90deg, #f06565, #ff9b80);
+}
+
+/* FOOTER BUTTON */
+
+.back-btn {
+    display: inline-block;
+    background: linear-gradient(120deg, #172b4d, #34558c);
+    color: white;
+    padding: 14px 25px;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(23,43,77,0.2);
+}
+
+.footer {
+    text-align: center;
+    padding: 30px;
+    color: #95a0b3;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 768px) {
+
+    .summary {
+        grid-template-columns: 1fr;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .heading h1 {
+        font-size: 26px;
+    }
+
+    .chart-area {
+        gap: 25px;
+    }
+
+    .pie-chart {
+        width: 230px;
+        height: 230px;
+    }
+
+    .report-card {
+        padding: 20px;
+    }
+
+    .card h2 {
+        font-size: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+    <div class="logo">
+        Spend<span>Wise.</span>
+    </div>
+
+    <div class="nav-links">
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'budget_management' %}">Budget</a>
+        <a href="{% url 'reports' %}" class="active">Reports</a>
+    </div>
+
+</div>
+
+
+<div class="container">
+
+    <!-- PAGE HEADING -->
+
+    <div class="heading">
+        <h1>Financial Reports 📊</h1>
+        <p>Track your money and understand your spending habits.</p>
+    </div>
+
+
+    <!-- SUMMARY CARDS -->
+
+    <div class="summary">
+
+        <div class="card">
+
+            <div class="card-top">
+                <h3>Total Income</h3>
+                <div class="card-icon income-icon">💰</div>
+            </div>
+
+            <h2 class="income">
+                ₹{{ total_income|floatformat:2 }}
+            </h2>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-top">
+                <h3>Total Expenses</h3>
+                <div class="card-icon expense-icon">💸</div>
+            </div>
+
+            <h2 class="expense">
+                ₹{{ total_expenses|floatformat:2 }}
+            </h2>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-top">
+                <h3>Available Balance</h3>
+                <div class="card-icon balance-icon">🏦</div>
+            </div>
+
+            <h2 class="balance">
+                ₹{{ balance|floatformat:2 }}
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <!-- PIE CHART SECTION -->
+
+    <div class="report-card">
+
+        <div class="report-heading">
+            <h2>Expense Category Analysis</h2>
+            <p>Understand where your money is being spent.</p>
+        </div>
+
+        {% if total_expenses > 0 %}
+
+        <div class="chart-area">
+
+            <div class="pie-chart">
+
+                <div class="pie-center">
+                    <small>Total Expenses</small>
+                    <h3>₹{{ total_expenses|floatformat:0 }}</h3>
+                </div>
+
+            </div>
+
+
+            <div class="legend">
+
+                {% for item in category_data %}
+
+                <div class="legend-item">
+
+                    <div class="legend-left">
+
+                        <span class="legend-color"
+                              style="background: {{ item.color }};">
+                        </span>
+
+                        <span class="legend-name">
+                            {{ item.name|title }}
+                        </span>
+
+                    </div>
+
+                    <div style="text-align:right">
+
+                        <div class="legend-value">
+                            ₹{{ item.total|floatformat:2 }}
+                        </div>
+
+                        <div class="legend-percent">
+                            {{ item.percentage }}%
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="no-data">
+            <h3>📊 No expense data available</h3>
+            <p>Add expenses to see your category analysis.</p>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- INCOME VS EXPENSES -->
+
+    <div class="report-card">
+
+        <div class="report-heading">
+            <h2>Income vs Expenses</h2>
+            <p>Compare your earnings and spending.</p>
+        </div>
+
+
+        <div class="bar-row">
+
+            <div class="bar-label">
+                <span>🟢 Income</span>
+
+                <span>
+                    ₹{{ total_income|floatformat:2 }}
+                </span>
+            </div>
+
+            <div class="bar-background">
+
+                <div class="bar-fill income-fill"
+                     style="width: {{ income_width }}%;">
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="bar-row">
+
+            <div class="bar-label">
+                <span>🔴 Expenses</span>
+
+                <span>
+                    ₹{{ total_expenses|floatformat:2 }}
+                </span>
+            </div>
+
+            <div class="bar-background">
+
+                <div class="bar-fill expense-fill"
+                     style="width: {{ expense_width }}%;">
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- BACK BUTTON -->
+
+    <a href="{% url 'dashboard' %}" class="back-btn">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<div class="footer">
+    <p>© 2026 SpendWise | Personal Finance Management System</p>
+    <p style="margin-top:7px;">Manage Money. Build Better Habits.</p>
+</div>
+
+</body>
+</html>

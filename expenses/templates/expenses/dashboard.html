@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spendwise - Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #222;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 22px 35px;
+        }
+
+        header h1 {
+            font-size: 28px;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000010;
+        }
+
+        .card h3 {
+            color: #64748b;
+            margin-bottom: 15px;
+        }
+
+        .card h2 {
+            font-size: 28px;
+        }
+
+        .income {
+            color: #16a34a;
+        }
+
+        .expense {
+            color: #dc2626;
+        }
+
+        .balance {
+            color: #2563eb;
+        }
+
+        .budget {
+            color: #9333ea;
+        }
+
+        .transactions {
+            background: white;
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .transactions h2 {
+            margin-bottom: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            color: #64748b;
+        }
+        .logout-btn{
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 11px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .logout-btn:hover{
+            background: #c0392b;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Spendwise</h1>
+    <p>Personal Expense Tracker</p>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h2>Welcome to Spendwise!</h2>
+        <p>Manage your income and expenses easily.</p>
+    </div>
+    <a href="{% url 'add_transaction' %}">
+        <button>Add Income/Expense</button>
+    </a>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Income</h3>
+            <h2 class="income">₹{{total_income}}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Expenses</h3>
+            <h2 class="expense">₹{{total_expenses}}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Balance</h3>
+            <h2 class="balance">₹{{balance}}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Monthly Budget</h3>
+            <h2>₹{{ budget_amount }}</h2>
+            <p>Current Month Budget</p>
+            <a href="{% url 'budget_management' %}">Manage Budget</a>
+        </div>
+
+    </div>
+
+    <div class="transactions">
+        <h2>Recent Transactions</h2>
+
+        <table>
+            <tr>
+                <th>Date</th>
+                <th>Category</th>
+                <th>Type</th>
+                <th>Action</th>
+                <th>Amount</th>
+            </tr>
+            {% for transaction in transactions %}
+            <tr>
+                <td>{{ transaction.date }}</td>
+                <td>{{ transaction.title }}</td>
+                <td>{{ transaction.category }}</td>
+                <td>{{ transaction.transaction_type }}</td>
+                <td>₹{{ transaction.amount }}</td>
+                <td><a href="{% url 'edit_transaction' transaction.id %}">
+                    edit
+                </a></td>
+                <td><a href="{% url 'delete_transaction' transaction.id %}">
+                    Delete
+                </a></td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">No transactions yet</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+<a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!--- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Transaction</title>
+</head>
+<body>
+    <h2>Delete Transaction</h2>
+    <p> Are you sure you want to delete {{transaction.title}}?</p>
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit">Yes,Delete</button>
+    </form>
+    <a href="{% url 'dashboard' %}">
+        cancel</a>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang=”en”>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Delete Transaction | SpendWise</title>
+
+    <style>
+•	{
+            Margin: 0;
+            Padding: 0;
+            Box-sizing: border-box;
+            Font-family: Arial, sans-serif;
+        }
+
+        Body {
+            Background: #f1f5f9;
+            Min-height: 100vh;
+            Display: flex;
+            Align-items: center;
+            Justify-content: center;
+            Padding: 20px;
+        }
+
+        .delete-container {
+            Background: white;
+            Width: 100%;
+            Max-width: 450px;
+            Padding: 40px 30px;
+            Border-radius: 18px;
+            Text-align: center;
+            Box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            Color: #172554;
+            Font-size: 27px;
+            Font-weight: bold;
+            Margin-bottom: 30px;
+        }
+
+        .icon {
+            Width: 75px;
+            Height: 75px;
+            Background: #fee2e2;
+            Color: #dc2626;
+            Border-radius: 50%;
+            Display: flex;
+            Align-items: center;
+            Justify-content: center;
+            Font-size: 35px;
+            Margin: 0 auto 22px;
+        }
+
+        H2 {
+            Color: #172554;
+            Font-size: 25px;
+            Margin-bottom: 12px;
+        }
+
+        .message {
+            Color: #64748b;
+            Line-height: 1.6;
+            Margin-bottom: 25px;
+        }
+
+        .transaction-box {
+            Background: #f8fafc;
+            Padding: 18px;
+            Border-radius: 12px;
+            Margin-bottom: 25px;
+            Text-align: left;
+        }
+
+        .transaction-box p {
+            Color: #64748b;
+            Margin: 8px 0;
+            Font-size: 14px;
+        }
+
+        .transaction-box strong {
+            Color: #172554;
+        }
+
+        .buttons {
+            Display: flex;
+            Gap: 12px;
+        }
+
+        Button, .cancel {
+            Flex: 1;
+            Padding: 14px;
+            Border: none;
+            Border-radius: 9px;
+            Font-size: 15px;
+            Font-weight: bold;
+            Cursor: pointer;
+            Text-decoration: none;
+            Text-align: center;
+        }
+
+        .delete-btn {
+            Background: #dc2626;
+            Color: white;
+        }
+
+        .delete-btn:hover {
+            Background: #b91c1c;
+        }
+
+        .cancel {
+            Background: #e2e8f0;
+            Color: #334155;
+        }
+
+        .cancel:hover {
+            Background: #cbd5e1;
+        }
+
+        .footer {
+            Color: #94a3b8;
+            Font-size: 12px;
+            Margin-top: 28px;
+        }
+
+        @media(max-width: 400px) {
+            .buttons {
+                Flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="delete-container">
+
+    <div class="logo">SpendWise</div>
+
+    <div class="icon">!</div>
+
+    <h2>Delete Transaction?</h2>
+
+    <p class="message">
+        Are you sure you want to delete this transaction?
+        This action cannot be undone.
+    </p>
+
+    <div class="transaction-box">
+
+        <p>
+            Title:
+            <strong>{{ transaction.title }}</strong>
+        </p>
+
+        <p>
+            Category:
+            <strong>{{ transaction.category }}</strong>
+        </p>
+
+        <p>
+            Type:
+            <strong>{{ transaction.transaction_type }}</strong>
+        </p>
+
+        <p>
+            Amount:
+            <strong>₹{{ transaction.amount }}</strong>
+        </p>
+
+        <p>
+            Date:
+            <strong>{{ transaction.date }}</strong>
+        </p>
+
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class=”buttons”>
+
+            <button type="submit" class="delete-btn">
+                Yes, Delete
+            </button>
+
+            <a href="{% url "dashboard" %}" class="cancel">
+                Cancel
+            </a>
+
+        </div>
+    </form>
+
+    <div class="footer">
+        SpendWise | Personal Expense Tracker
+    </div>
+
+</div>
+
+</body>
+</html>
+
+
